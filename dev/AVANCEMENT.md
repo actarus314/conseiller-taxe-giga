@@ -24,7 +24,7 @@ Priorités : P0 sécurité ou perte, P1 fausse un montant ou une décision, P2 f
 
 | Lot | Items | Type et relecture | Fichiers | Prérequis | Statut |
 |---|---|---|---|---|---|
-| C1 | CON-5, CON-6, CON-7 | mineur, dépendances : auteur | `renovate.json`, `.github/`, `dev/tests/` | — | fait 01/12 : Renovate en place, demande n° 16 fusionnée ; arrivé : `dev/contexte.md` |
+| C1 | CON-5, CON-6, CON-7 | mineur, dépendances : auteur | `renovate.json`, `.github/`, `dev/tests/` | — | fait 01/12 : Renovate configuré (`renovate.json`), demande n° 16 fusionnée ; arrivé : `dev/contexte.md` |
 
 ## Lignes
 
