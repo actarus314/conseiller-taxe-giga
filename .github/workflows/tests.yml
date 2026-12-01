@@ -1,4 +1,4 @@
-# Tests du conseiller et contrôles du code, à chaque envoi sur main et sur chaque demande de fusion (Dependabot)
+# Tests du conseiller et contrôles du code, à chaque envoi sur main et sur chaque demande de fusion (Renovate)
 name: Tests
 on:
   push:

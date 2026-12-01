@@ -1,0 +1,51 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Mises à jour proposées le 1er du mois, regroupées ; fusion automatique hors fenêtre de combat (17 h 25 – 18 h 30) pour les actions et les dépendances de test, sauf versions majeures ; failles : propositions immédiates (vulnerabilityAlerts, hors calendrier)",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "enabledManagers": [
+    "github-actions",
+    "npm"
+  ],
+  "timezone": "Europe/Paris",
+  "schedule": [
+    "* 0-12 1 * *"
+  ],
+  "minimumReleaseAge": "7 days",
+  "automergeSchedule": [
+    "* 0-16 * * *",
+    "* 19-23 * * *"
+  ],
+  "packageRules": [
+    {
+      "description": "Un groupe par famille, comme sous Dependabot",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "groupName": "actions"
+    },
+    {
+      "matchManagers": [
+        "npm"
+      ],
+      "groupName": "tests"
+    },
+    {
+      "description": "Fusion automatique si les tests sont verts ; une version majeure attend Romain",
+      "matchManagers": [
+        "github-actions",
+        "npm"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest",
+        "pin",
+        "pinDigest"
+      ],
+      "automerge": true
+    }
+  ]
+}
