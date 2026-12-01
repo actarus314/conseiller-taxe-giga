@@ -24,7 +24,7 @@ Priorités : P0 sécurité ou perte, P1 fausse un montant ou une décision, P2 f
 
 | Lot | Items | Type et relecture | Fichiers | Prérequis | Statut |
 |---|---|---|---|---|---|
-| C1 | CON-5, CON-6, CON-7 | mineur, dépendances : auteur | `renovate.json`, `.github/`, `dev/tests/` | — | en cours (01/12 18:05) : push et fusion de la demande n° 16 après 18 h 30 |
+| C1 | CON-5, CON-6, CON-7 | mineur, dépendances : auteur | `renovate.json`, `.github/`, `dev/tests/` | — | fait 01/12 : Renovate en place, demande n° 16 fusionnée ; arrivé : `dev/contexte.md` |
 
 ## Lignes
 
@@ -36,4 +36,3 @@ Priorités : P0 sécurité ou perte, P1 fausse un montant ou une décision, P2 f
 | CON-4 | P4 | simulation | `dev/sim/presence.py` modélise encore l'ancienne règle des absences (avant v2.46) | simulation fidèle | Claude | ≈ 30 min | — | — | ouverte |
 | CON-5 | V | dépendances | Geste à risque : Renovate fusionne seul (tests verts, hors 17 h 25 – 18 h 30, actions et dépendances de test non majeures, versions de plus de 7 jours). Décidé par Romain le 01/12. Effet possible : une mise à jour piégée ou cassante arrive sur `main` sans relecture. Signal : un test qui casse après une fusion de Renovate, ou un paquet retiré pour compromission. Porteurs : `renovate.json`, app Renovate du compte. Revenir : retirer la règle `automerge` de `renovate.json` | zéro clic par mois | — | — | C1 | — | ouverte : en veille tant que la fusion automatique tient |
 | CON-6 | V | sécurité | Geste à risque : « Dependabot security updates » et leur regroupement coupés le 01/12 (accord de Romain), Renovate proposant les correctifs. Effet possible : si Renovate s'arrête, plus de correctif proposé d'office (les alertes restent). Signal : une alerte de faille sans demande « [SECURITY] » de Renovate. Porteur : Settings › Advanced Security. Revenir : rallumer le réglage | pas de doublon | — | — | C1 | — | ouverte : en veille |
-| CON-7 | P3 | dépendances | Fusionner la demande n° 16 (jsdom 31.0.1, terser 5.51.4), tests verts | tests à jour | Claude | ≈ 5 min | C1 | — | ouverte : après 18 h 30 |
