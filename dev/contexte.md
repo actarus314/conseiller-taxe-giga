@@ -12,7 +12,7 @@ Où est ce qu'on sait, par sujet (pointeurs, sans conclusion). À faire, vérifi
 - Simulations (présence, anticipation) : `dev/sim/modele.py`, `dev/sim/presence.py`, `dev/sim/resultats-anticipation.md` ; vérifié 01/12/2026
 - Veille du jeu (règles, détection d'autoclic, page principale, fichiers à part) : `dev/veille/veille.py`, `dev/veille/autoclic.py`, `dev/veille/principale.py`, `dev/veille/fichiers.py`, `dev/veille/reference.json` ; vérifié 01/12/2026
 - Construction et contrôles (favori, script utilisateur, page, captures) : `dev/outils/build.py`, `dev/outils/verif-navigateur.py`, `dev/tests/test.js` ; vérifié 01/12/2026
-- Outillage GitHub, sécurité, mises à jour (Renovate) : section « État et décisions », `SECURITY.md`, `renovate.json` ; vérifié 01/12/2026
+- Outillage GitHub, sécurité, mises à jour (Renovate, lot C1) : `dev/contexte.md` (« État et décisions »), `SECURITY.md`, `renovate.json` ; vérifié 01/12/2026
 
 ## État et décisions
 
