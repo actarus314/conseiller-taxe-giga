@@ -392,7 +392,8 @@ verifie('contrôle des codes de compte : trouve un code, pas un pseudo',
         CODE_COMPTE.search('GOBE' + '-ABCD-1234-EFGH-5678') and CODE_COMPTE.search('gobe' + '-abcd-1234-efgh-5678')
         and not CODE_COMPTE.search('Gobe-Octet sournois #732') and not CODE_COMPTE.search("'Gobe-Octet','Contrôleur'"))
 RACINE = ICI.parents[1]
-du_depot = [x for x in RACINE.rglob('*') if x.is_file() and not {'.git', 'node_modules'} & set(x.relative_to(RACINE).parts)]
+# __pycache__ : le fichier compilé de ce test recolle la chaîne d'essai ci-dessous (fausse alerte vue le 03/12/2026)
+du_depot = [x for x in RACINE.rglob('*') if x.is_file() and not {'.git', 'node_modules', '__pycache__'} & set(x.relative_to(RACINE).parts)]
 verifie('aucun code de compte dans le dépôt (pseudos permis ; tirets, espaces ou rien entre les groupes)',
         CODE_COMPTE.search('GOBE' + ' ABCD 1234 EFGH 5678') and CODE_COMPTE.search('gobe' + 'abcd1234efgh5678')
         and not any(CODE_COMPTE.search(x.read_text(encoding='utf-8', errors='ignore')) for x in du_depot), len(du_depot))
