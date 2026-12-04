@@ -17,6 +17,10 @@ le mettrait en défaut, et la veille le dirait (écart).
 """
 import bisect, html.parser, re
 
+# un « = » simple après des blancs et des commentaires /* … */ : commentaire écrit sans ambiguïté (aucun retour
+# arrière exponentiel sur « /* » suivi de nombreux « *//* », alerte CodeQL py/redos n° 2)
+_EGAL_APRES = re.compile(r'(?:\s|/\*[^*]*\*+(?:[^/*][^*]*\*+)*/)*=(?![=>])')
+
 ZONES = ('durWarn', 'acNotice', 'acShow', 'acPick', 'acWarnShow', 'acWarnClose', 'oneShot')
 FENETRES_TEXTE = ('acOv', 'durOv', 'acWarnOv')
 # champs de détection : convention du jeu (tout champ « ac » + majuscule non vide),
@@ -478,7 +482,7 @@ def _destructurations(sc, decal=0):
         for kk, cc, hh, _ in reversed(sc.marques[:t]):
             if hh < h or (hh == h and cc in ';{(['):
                 debut = kk + 1; break
-            if hh == h and cc == '}' and not re.match(r'(?:\s|/\*.*?\*/)*=(?![=>])', sc.s[kk + 1:], re.S):
+            if hh == h and cc == '}' and not _EGAL_APRES.match(sc.s, kk + 1):
                 debut = kk + 1; break
         t2 = bisect.bisect_left(sc.pos, j)
         fin2 = next((kk + 1 if cc == ';' else kk for kk, cc, hh, _ in sc.marques[t2:]
