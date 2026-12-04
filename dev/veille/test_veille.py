@@ -7,7 +7,7 @@ chaque passage de règle tel qu'il est noté dans dev/veille/reference.json, et 
 une référence tirée de cette page fabriquée, pas à dev/veille/reference.json.
 Usage : python3 dev/veille/test_veille.py
 """
-import contextlib, datetime, io, json, os, pathlib, re, subprocess, sys, tempfile
+import contextlib, datetime, io, json, os, pathlib, re, subprocess, sys, tempfile, time
 
 ICI = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI))
@@ -1006,6 +1006,13 @@ try:
     verifie('fichier plus gros que le plafond : refusé', fin == 'plafonné', fin)
 finally:
     veille.urllib.request.urlopen, veille.DUREE_MAX = vrai_urlopen, vrai_dm
+
+# « = » après blancs et commentaires (alerte CodeQL py/redos n° 2) : mêmes verdicts qu'avant, entrée piégée lue vite
+for txt, attendu in [('=1', True), (' /* a */ = 2', True), ('/* x */\n/* y*/=', True), ('/***/=', True), ('/**/ /* * / */=', True),
+                     (' == 3', False), ('=> x', False), ('/* a */ /* b', False), ('x=', False), ('/* a = b */ ;', False)]:
+    verifie(f'« = » après commentaires : {txt!r}', bool(autoclic._EGAL_APRES.match(txt)) == attendu)
+t0 = time.monotonic(); autoclic._EGAL_APRES.match('/*' + '*//*' * 40 + 'x'); duree = time.monotonic() - t0
+verifie('« = » après commentaires : « /* » suivi de 40 « *//* » lu en moins de 0,1 s', duree < 0.1, f'{duree:.3f} s')
 
 print('\nTout est passé' if not echecs else f'\n{echecs} échec(s)')
 sys.exit(1 if echecs else 0)

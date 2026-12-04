@@ -1,5 +1,8 @@
 # v2.x — Conseil passif et actif, cadence de clic détectée, déposé dans ce dépôt avec ses tests et son simulateur.
 
+## Veille — 04/12/2026 (conseiller inchangé, v2.49)
+**Alerte CodeQL `py/redos` n° 2 corrigée** (ouverte depuis le lot V2 du 20/11, `ee8c51f`, dans la lecture des déstructurations). L'expression qui cherche un « = » simple après des blancs et des commentaires `/* … */` pouvait revenir en arrière de façon exponentielle sur « /* » suivi de nombreux « *//* » ; elle écrit maintenant un commentaire sans ambiguïté et lit à sa position au lieu de copier la fin de la page à chaque fermante (une part du « temps de lecture qui croît vite avec le nombre d'accolades » des limites du 20/11, non remesurée). Mêmes verdicts sur 10 cas, entrée piégée lue en moins de 0,1 s (tests de la veille) ; référence inchangée.
+
 ## v2.49 — 22/11/2026
 **Moins de travail pour le navigateur, horodatages bornés.** Aucun changement du conseil, du plan ni de l'affichage ; le marqueur d'achat (`.tagAdvBest`, `data-adv`), `feedClick(ts)` et `state()` gardent leur contrat.
 - **Rafraîchissement 500 ms** (250 ms avant) : les intégrations tierces qui lisent le marqueur d'achat et `state()` comptent sur un délai d'au moins 400 ms ; ne pas descendre en dessous. La position du panneau (`place()`, qui force la mise en page) n'est plus recalculée à chaque tour : à la taille de la fenêtre, au défilement (à 150 ms près), à la taille du panneau (`ResizeObserver`), à chaque écriture dans le panneau, et par un contrôle toutes les 10 tours pour ce que le jeu change de son côté. Chiffres clés réécrits carte par carte : seule la cagnotte change à chaque tour, les deux autres cartes ne sont plus recréées.
