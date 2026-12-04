@@ -7,10 +7,15 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# 04/12/2026 : un envoi plus récent sur la même branche annule l'exécution en cours ; sur main, la suivante
+# contient la précédente et avance prod à sa place (prod ne recule jamais, voir le job prod)
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5   # 04/12/2026 : 42 s au plus mesurés sur 20 exécutions
     defaults:
       run:
         working-directory: dev/tests
@@ -30,18 +35,28 @@ jobs:
           v=$(sed -n "s/.*const VERSION = '\([0-9.]*\)'.*/\1/p" conseiller.js)
           python3 dev/outils/build.py "$v"
           git diff --exit-code
+      # 04/12/2026 : la première entrée de version du CHANGELOG est celle du code (une entrée « Veille » peut la précéder)
+      - name: CHANGELOG à la version du code
+        working-directory: .
+        run: |
+          v=$(sed -n "s/.*const VERSION = '\([0-9.]*\)'.*/\1/p" conseiller.js)
+          c=$(grep -m1 -oE '^## v[0-9.]+' CHANGELOG.md | sed 's/^## v//')
+          [ "$v" = "$c" ] || { echo "::error::conseiller.js est en $v, la première entrée du CHANGELOG en $c"; exit 1; }
   controles:
     # workflows (actionlint : erreurs ; zizmor : failles propres à GitHub Actions) et scripts Python (ruff : erreurs et bogues probables)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: actionlint
         run: pipx run --spec actionlint-py==1.7.12.25 actionlint .github/workflows/*.yml
+      # 04/12/2026 : audits en ligne en plus (SHA épinglé venu d'un fork, action à faille connue) ; jeton en lecture seule
       - name: zizmor
-        run: pipx run zizmor==1.32.0 --offline .github/workflows/
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: pipx run zizmor==1.32.0 .github/workflows/
       - name: ruff
         run: pipx run ruff==0.17.3 check dev/
       - name: tests de la veille
@@ -54,7 +69,7 @@ jobs:
     needs: [tests, controles]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 2
     permissions:
       contents: write          # déplacer la référence prod (API git refs), rien d'autre
     steps:
