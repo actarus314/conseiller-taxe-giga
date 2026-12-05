@@ -17,6 +17,8 @@ version = sys.argv[1]
 src = re.sub(r"const VERSION = '[^']*';", f"const VERSION = '{version}';", (ROOT / 'conseiller.js').read_text(encoding='utf-8'), count=1)
 (ROOT / 'conseiller.js').write_text(src, encoding='utf-8')
 
+# @namespace garde l'ancien propriétaire (05/12/2026) : avec @name, c'est l'identité du script pour Tampermonkey et
+# Violentmonkey, pas une adresse ; le changer ferait installer un second script à côté du premier
 header = f"""// ==UserScript==
 // @name         Conseiller — Taxe au Giga
 // @namespace    https://github.com/actarus314/conseiller-taxe-giga
@@ -26,8 +28,8 @@ header = f"""// ==UserScript==
 // @grant        none
 // @noframes
 // @run-at       document-idle
-// @downloadURL  https://raw.githubusercontent.com/actarus314/conseiller-taxe-giga/prod/conseiller.user.js
-// @updateURL    https://raw.githubusercontent.com/actarus314/conseiller-taxe-giga/prod/conseiller.user.js
+// @downloadURL  https://raw.githubusercontent.com/bowler-hats/conseiller-taxe-giga/prod/conseiller.user.js
+// @updateURL    https://raw.githubusercontent.com/bowler-hats/conseiller-taxe-giga/prod/conseiller.user.js
 // ==/UserScript==
 """
 (ROOT / 'conseiller.user.js').write_text(header + src, encoding='utf-8')
@@ -44,7 +46,7 @@ bm = 'javascript:' + urllib.parse.quote(code, safe="()=>,;:'*!~-_./?@$&+")
 (ROOT / 'bookmarklet.txt').write_text(bm + '\n', encoding='utf-8')
 
 # favori à jour : le paramètre change chaque minute, ce qui contourne le cache de 10 min de Pages
-PAGES = 'https://actarus314.github.io/conseiller-taxe-giga/conseiller.js'
+PAGES = 'https://bowler-hats.github.io/conseiller-taxe-giga/conseiller.js'
 auto = ("javascript:(()=>{if(location.hostname!=='taxe-au-giga.fr')return alert('Conseiller : à lancer sur taxe-au-giga.fr');fetch('" + PAGES + "?m='+Math.floor(Date.now()/6e4))"
         ".then(r=>{if(!r.ok)throw r.status;return r.text()}).then(eval)"
         ".catch(e=>alert('Conseiller : chargement impossible depuis GitHub Pages ('+e+')'))})()")

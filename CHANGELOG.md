@@ -1,5 +1,11 @@
 # v2.x — Conseil passif et actif, cadence de clic détectée, déposé dans ce dépôt avec ses tests et son simulateur.
 
+## v2.50 — 05/12/2026
+**Adresses du dépôt passées à `bowler-hats`** (dépôt transféré le 05/12 vers 4 h 40 ; GitHub Pages ne redirige pas l'ancienne adresse, qui répond 404). Aucun changement du conseil, du plan ni de l'affichage.
+- **Favori à jour** : charge `https://bowler-hats.github.io/conseiller-taxe-giga/conseiller.js` (`PAGES` de `dev/outils/build.py`). Un favori à jour posé avant cette version ne charge plus rien (« chargement impossible depuis GitHub Pages », suivi de l'erreur réseau du navigateur : la page 404 de Pages n'autorise pas la lecture depuis le jeu) : le re-glisser depuis la [page d'installation](https://bowler-hats.github.io/conseiller-taxe-giga/). Le favori figé ne charge rien à distance et marche encore.
+- **Script utilisateur** : `@downloadURL` et `@updateURL` sous `raw.githubusercontent.com/bowler-hats/…/prod/` ; les scripts installés reçoivent cette version par leur ancien `@updateURL`, que GitHub redirige (constaté le 05/12 vers 5 h 45 : 200, contenu de `prod`), tant qu'aucun dépôt du même nom n'est recréé sous l'ancien propriétaire. `@namespace` garde l'ancien propriétaire : avec `@name`, c'est l'identité du script pour Tampermonkey et Violentmonkey, et le changer ferait installer un second script.
+- Lien « code source » de la page et lien du numéro de version du panneau, README (page d'installation, script) et tests mis à la nouvelle adresse.
+
 ## Veille — 04/12/2026 (conseiller inchangé, v2.49)
 **Alerte CodeQL `py/redos` n° 2 corrigée** (ouverte depuis le lot V2 du 20/11, `ee8c51f`, dans la lecture des déstructurations). L'expression qui cherche un « = » simple après des blancs et des commentaires `/* … */` pouvait revenir en arrière de façon exponentielle sur « /* » suivi de nombreux « *//* » ; elle écrit maintenant un commentaire sans ambiguïté et lit à sa position au lieu de copier la fin de la page à chaque fermante (une part du « temps de lecture qui croît vite avec le nombre d'accolades » des limites du 20/11, non remesurée). Mêmes verdicts sur 10 cas, entrée piégée lue en moins de 0,1 s (tests de la veille) ; référence inchangée.
 

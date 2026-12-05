@@ -387,7 +387,7 @@ const every = (n, from, to) => Array.from({ length: Math.round((to - from) * n) 
     const v = (fs.readFileSync(path.join(ROOT, 'conseiller.user.js'), 'utf8').match(/@version\s+(\S+)/) || [])[1];
     r = await page({ ...base });
     check(v && r.text.includes('Conseiller v' + v), 'en-tête : ' + r.text.slice(0, 24) + ' | @version ' + v);
-    check(r.repo === 'https://github.com/actarus314/conseiller-taxe-giga', 'lien du numéro de version : ' + r.repo);
+    check(r.repo === 'https://github.com/bowler-hats/conseiller-taxe-giga', 'lien du numéro de version : ' + r.repo);
   }
 
   console.log('Performance : aucune écriture dans la page quand rien ne change, favoris de taille raisonnable');
@@ -517,7 +517,7 @@ const every = (n, from, to) => Array.from({ length: Math.round((to - from) * n) 
     const opened = !!w.document.querySelector('#tagAdv');
     w.eval(decodeURIComponent(auto.slice(11))); await sleep(100);
     const closed = !w.document.querySelector('#tagAdv');
-    check(/^https:\/\/actarus314\.github\.io\/conseiller-taxe-giga\/conseiller\.js\?m=\d+$/.test(urls[0]) && opened && closed, `adresse ${urls[0]} · ouvert ${opened} · refermé ${closed}`);
+    check(/^https:\/\/bowler-hats\.github\.io\/conseiller-taxe-giga\/conseiller\.js\?m=\d+$/.test(urls[0]) && opened && closed, `adresse ${urls[0]} · ouvert ${opened} · refermé ${closed}`);
     let alerted = ''; w.alert = m => { alerted = m; }; w.fetch = async () => ({ ok: false, status: 404 });
     w.eval(decodeURIComponent(auto.slice(11))); await sleep(100);
     check(/chargement impossible.*404/.test(alerted), 'échec de chargement signalé : ' + alerted);

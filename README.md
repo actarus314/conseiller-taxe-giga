@@ -4,7 +4,7 @@ Panneau posé sur la page de [Taxe au Giga](https://taxe-au-giga.fr/) qui surlig
 
 Il lit ce que le jeu affiche. **Aucun clic, aucun achat, aucun appel au serveur du jeu.**
 
-[![Ouvrir la page d'installation](https://img.shields.io/badge/Ouvrir_la_page_d%27installation_%E2%86%97-19d3a2?style=for-the-badge)](https://actarus314.github.io/conseiller-taxe-giga/)
+[![Ouvrir la page d'installation](https://img.shields.io/badge/Ouvrir_la_page_d%27installation_%E2%86%97-19d3a2?style=for-the-badge)](https://bowler-hats.github.io/conseiller-taxe-giga/)
 
 ![Conseil en mode Passif : Satellite à acheter, suite des achats prévue](captures/passif.png)
 
@@ -24,8 +24,8 @@ Dans tous les cas, la cadence retenue reste sous 1030 clics par minute (17.2/s),
 
 ## Installation
 
-- **Script utilisateur** (Tampermonkey, Violentmonkey) : ouvrir [`conseiller.user.js`](https://raw.githubusercontent.com/actarus314/conseiller-taxe-giga/prod/conseiller.user.js), l'extension propose l'installation. Le panneau s'ouvre à chaque visite du jeu.
-- **Favori à jour** (conseillé) : glisser le bouton vert de la [page d'installation](https://actarus314.github.io/conseiller-taxe-giga/) dans la barre de favoris, ou créer un favori dont l'adresse est le contenu de [`bookmarklet-auto.txt`](bookmarklet-auto.txt). Il charge `conseiller.js` depuis GitHub Pages à chaque clic : une nouvelle version arrive quelques minutes après sa publication (déploiement de Pages, puis une minute de cache au plus).
+- **Script utilisateur** (Tampermonkey, Violentmonkey) : ouvrir [`conseiller.user.js`](https://raw.githubusercontent.com/bowler-hats/conseiller-taxe-giga/prod/conseiller.user.js), l'extension propose l'installation. Le panneau s'ouvre à chaque visite du jeu.
+- **Favori à jour** (conseillé) : glisser le bouton vert de la [page d'installation](https://bowler-hats.github.io/conseiller-taxe-giga/) dans la barre de favoris, ou créer un favori dont l'adresse est le contenu de [`bookmarklet-auto.txt`](bookmarklet-auto.txt). Il charge `conseiller.js` depuis GitHub Pages à chaque clic : une nouvelle version arrive quelques minutes après sa publication (déploiement de Pages, puis une minute de cache au plus).
 - **Favori figé** : le contenu de [`bookmarklet.txt`](bookmarklet.txt), avec le code entier dans l'adresse ; rien n'est chargé à distance, mais il faut le refaire à chaque nouvelle version.
 
 Un clic sur le favori ouvre le panneau, un second le ferme. Le panneau se place de lui-même hors du grand bouton TAXER ; production en bleu, clic en rose (boutons Passif et Actif, barre à gauche de chaque achat) ; glissé par son en-tête, il garde la place choisie. En bas : production automatique (réelle), apport des clics à la cadence retenue (moyenne mesurée en Auto, prévue en Actif) et cagnotte ; pendant une série de clics (Auto, Actif), la colonne des clics passe en direct ; Facture dorée et Rafale ont un bandeau jaune sous l'en-tête, Frénésie, bonus du Dépité, événements du jeu et limites de clics une alerte en bas ; un signal sonore, à cocher dans les détails, prévient de l'apparition d'une Facture dorée (puis rappel toutes les 3 s tant qu'elle est à l'écran) et du début d'un événement du jeu (le jeu ne montre la facture que si son onglet est visible à l'écran) ; la flèche ▾ déplie le revenu sur lequel le plan est calculé (production + clics) et la moyenne. Sur téléphone, le panneau s'ouvre réduit au conseil ; le bouton « – » le déplie.
